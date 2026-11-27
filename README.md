@@ -221,7 +221,9 @@ console.log( v );
 Computes the [range][range] of a double-precision floating-point strided array `x`, ignoring `NaN` values.
 
 ```c
-const double x[] = { 1.0, 0.0/0.0, 3.0, -4.0 };
+#include "stdlib/constants/float64/nan.h"
+
+const double x[] = { 1.0, STDLIB_CONSTANT_FLOAT64_NAN, 3.0, -4.0 };
 
 double v = stdlib_strided_dnanrange( 4, x, 1 );
 // returns 7.0
@@ -242,7 +244,9 @@ double stdlib_strided_dnanrange( const CBLAS_INT N, const double *X, const CBLAS
 Computes the [range][range] of a double-precision floating-point strided array, ignoring `NaN` values and using alternative indexing semantics.
 
 ```c
-const double x[] = { 1.0, 0.0/0.0, 3.0, -4.0 };
+#include "stdlib/constants/float64/nan.h"
+
+const double x[] = { 1.0, STDLIB_CONSTANT_FLOAT64_NAN, 3.0, -4.0 };
 
 double v = stdlib_strided_dnanrange_ndarray( 4, x, 1, 0 );
 // returns 7.0
@@ -279,11 +283,12 @@ double stdlib_strided_dnanrange_ndarray( const CBLAS_INT N, const double *X, con
 
 ```c
 #include "stdlib/stats/strided/dnanrange.h"
+#include "stdlib/constants/float64/nan.h"
 #include <stdio.h>
 
 int main( void ) {
     // Create a strided array:
-    const double x[] = { 1.0, -2.0, -3.0, 4.0, -5.0, -6.0, 7.0, 8.0, 0.0/0.0, 0.0/0.0 };
+    const double x[] = { 1.0, -2.0, -3.0, 4.0, -5.0, -6.0, 7.0, 8.0, STDLIB_CONSTANT_FLOAT64_NAN, STDLIB_CONSTANT_FLOAT64_NAN };
 
     // Specify the number of elements:
     const int N = 5;
